@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Athloire — Movimiento con elegancia</title>
+  <meta name="description" content="Athloire: prendas deportivas de lujo, diseñadas para moverse con elegancia. Colecciones atemporales, tejidos técnicos y confección consciente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Barra de anuncio -->
+  <div class="announcement">
+    Envío gratuito en pedidos superiores a 120 € · Devoluciones en 30 días
+  </div>
+
+  <!-- Cabecera -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <button class="header__burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav nav--left" aria-label="Principal">
+        <a href="#colecciones">Colecciones</a>
+        <a href="#tienda">Tienda</a>
+        <a href="#lookbook">Lookbook</a>
+      </nav>
+
+      <a href="#inicio" class="logo" aria-label="Athloire, inicio">ATHLOIRE</a>
+
+      <div class="nav nav--right">
+        <a href="#historia" class="hide-mobile">Nuestra historia</a>
+        <a href="#contacto" class="hide-mobile">Contacto</a>
+        <button class="cart-btn" id="cart-open" aria-label="Abrir bolsa">
+          Bolsa <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil">
+      <a href="#colecciones">Colecciones</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#historia">Nuestra historia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero__media tone tone--sand" role="img" aria-label="Modelo con conjunto Athloire en tonos arena">
+        <span class="tone__mark">A</span>
+      </div>
+      <div class="hero__content">
+        <p class="eyebrow reveal">Colección Otoño · Invierno 2026</p>
+        <h1 class="hero__title reveal">El movimiento,<br><em>con elegancia.</em></h1>
+        <p class="hero__text reveal">
+          Prendas deportivas concebidas con el rigor de la sastrería.
+          Tejidos técnicos, siluetas limpias y una paleta pensada para durar más allá de la temporada.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#tienda" class="btn btn--dark">Descubrir la colección</a>
+          <a href="#historia" class="link-arrow">Nuestra filosofía</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="values container" aria-label="Valores de la marca">
+      <div class="value reveal">
+        <span class="value__num">01</span>
+        <h3>Tejidos técnicos</h3>
+        <p>Fibras transpirables, de secado rápido y tacto suave, seleccionadas en Italia y Portugal.</p>
+      </div>
+      <div class="value reveal">
+        <span class="value__num">02</span>
+        <h3>Diseño atemporal</h3>
+        <p>Siluetas depuradas que pasan del estudio a la ciudad sin perder la compostura.</p>
+      </div>
+      <div class="value reveal">
+        <span class="value__num">03</span>
+        <h3>Producción consciente</h3>
+        <p>Series limitadas, talleres certificados y embalajes 100 % reciclables.</p>
+      </div>
+    </section>
+
+    <!-- Colecciones -->
+    <section class="section" id="colecciones">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Colecciones</p>
+          <h2 class="section__title">Tres líneas, un mismo lenguaje</h2>
+        </header>
+
+        <div class="collections">
+          <a href="#tienda" class="collection reveal" data-filter-link="studio">
+            <div class="collection__media tone tone--stone"><span class="tone__mark">S</span></div>
+            <div class="collection__info">
+              <h3>Studio</h3>
+              <p>Yoga, pilates y barre</p>
+              <span class="link-arrow">Ver línea</span>
+            </div>
+          </a>
+          <a href="#tienda" class="collection collection--tall reveal" data-filter-link="run">
+            <div class="collection__media tone tone--olive"><span class="tone__mark">R</span></div>
+            <div class="collection__info">
+              <h3>Run Club</h3>
+              <p>Running urbano y entrenamiento</p>
+              <span class="link-arrow">Ver línea</span>
+            </div>
+          </a>
+          <a href="#tienda" class="collection reveal" data-filter-link="lounge">
+            <div class="collection__media tone tone--ink"><span class="tone__mark">L</span></div>
+            <div class="collection__info">
+              <h3>Lounge</h3>
+              <p>Descanso, viaje y ciudad</p>
+              <span class="link-arrow">Ver línea</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tienda -->
+    <section class="section section--muted" id="tienda">
+      <div class="container">
+        <header class="section__head section__head--row">
+          <div>
+            <p class="eyebrow">Tienda</p>
+            <h2 class="section__title">Piezas esenciales</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filtrar por línea">
+            <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Todo</button>
+            <button class="filter" data-filter="studio" role="tab" aria-selected="false">Studio</button>
+            <button class="filter" data-filter="run" role="tab" aria-selected="false">Run Club</button>
+            <button class="filter" data-filter="lounge" role="tab" aria-selected="false">Lounge</button>
+          </div>
+        </header>
+
+        <div class="products" id="products">
+          <!-- Generado por JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Historia -->
+    <section class="story" id="historia">
+      <div class="story__media tone tone--clay" role="img" aria-label="Taller de confección Athloire">
+        <span class="tone__mark">1926</span>
+      </div>
+      <div class="story__content">
+        <p class="eyebrow">Nuestra historia</p>
+        <h2 class="section__title">Donde el deporte<br>encuentra la sastrería</h2>
+        <p>
+          Athloire nace de una idea sencilla: que la ropa con la que te mueves merece el mismo cuidado
+          que la que llevas en tus mejores ocasiones. Unimos la herencia del taller artesanal con la
+          precisión de los tejidos técnicos más avanzados.
+        </p>
+        <p>
+          Cada pieza se patrona, se prueba en movimiento y se ajusta a mano antes de llegar a ti.
+          Sin logotipos estridentes, sin tendencias pasajeras: solo prendas que se sienten tan bien
+          como se ven.
+        </p>
+        <blockquote class="story__quote">
+          “La elegancia no es quedarse quieto. Es saber moverse.”
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Lookbook -->
+    <section class="section" id="lookbook">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow">Lookbook</p>
+          <h2 class="section__title">Del estudio a la ciudad</h2>
+        </header>
+        <div class="lookbook">
+          <figure class="look look--a reveal"><div class="tone tone--sand"></div><figcaption>Mañana · Studio</figcaption></figure>
+          <figure class="look look--b reveal"><div class="tone tone--ink"></div><figcaption>Noche · Lounge</figcaption></figure>
+          <figure class="look look--c reveal"><div class="tone tone--olive"></div><figcaption>Ruta · Run Club</figcaption></figure>
+          <figure class="look look--d reveal"><div class="tone tone--stone"></div><figcaption>Viaje · Lounge</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonios -->
+    <section class="section section--muted">
+      <div class="container testimonials">
+        <figure class="testimonial reveal">
+          <blockquote>“El tejido es increíble. Paso de clase de pilates a una reunión sin cambiarme.”</blockquote>
+          <figcaption>Lucía M. · Madrid</figcaption>
+        </figure>
+        <figure class="testimonial reveal">
+          <blockquote>“Por fin ropa deportiva que no parece ropa deportiva. Calidad que se nota.”</blockquote>
+          <figcaption>Andrés R. · Barcelona</figcaption>
+        </figure>
+        <figure class="testimonial reveal">
+          <blockquote>“Atención impecable y un patronaje que sienta como hecho a medida.”</blockquote>
+          <figcaption>Valentina G. · Buenos Aires</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter" id="contacto">
+      <div class="container newsletter__inner">
+        <p class="eyebrow eyebrow--light">El círculo Athloire</p>
+        <h2 class="section__title section__title--light">Acceso anticipado a cada colección</h2>
+        <p class="newsletter__text">Suscríbete y recibe un 10 % en tu primer pedido, invitaciones privadas y novedades antes que nadie.</p>
+        <form class="newsletter__form" id="newsletter-form" novalidate>
+          <label for="email" class="sr-only">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="Tu correo electrónico" required>
+          <button type="submit" class="btn btn--light">Suscribirme</button>
+        </form>
+        <p class="newsletter__msg" id="newsletter-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="logo logo--footer">ATHLOIRE</a>
+        <p>Ropa deportiva de lujo,<br>diseñada para moverse con elegancia.</p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <a href="#tienda">Novedades</a>
+        <a href="#colecciones">Colecciones</a>
+        <a href="#lookbook">Lookbook</a>
+      </div>
+      <div>
+        <h4>Ayuda</h4>
+        <a href="#contacto">Envíos y devoluciones</a>
+        <a href="#contacto">Guía de tallas</a>
+        <a href="#contacto">Cuidado de prendas</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="mailto:hola@athloire.com">hola@athloire.com</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Pinterest">Pinterest</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Athloire. Todos los derechos reservados.</span>
+      <span><a href="#">Privacidad</a> · <a href="#">Términos</a></span>
+    </div>
+  </footer>
+
+  <!-- Bolsa de compra -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart" id="cart" aria-label="Bolsa de compra" aria-hidden="true">
+    <div class="cart__head">
+      <h3>Tu bolsa</h3>
+      <button class="cart__close" id="cart-close" aria-label="Cerrar bolsa">&times;</button>
+    </div>
+    <ul class="cart__items" id="cart-items"></ul>
+    <p class="cart__empty" id="cart-empty">Tu bolsa está vacía.</p>
+    <div class="cart__foot">
+      <div class="cart__total"><span>Subtotal</span><span id="cart-total">0 €</span></div>
+      <button class="btn btn--dark btn--block" id="checkout">Finalizar compra</button>
+      <p class="cart__note">Impuestos incluidos. Envío calculado al finalizar.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
