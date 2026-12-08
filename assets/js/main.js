@@ -8,18 +8,21 @@
 
   // ---------- Catálogo ----------
   // Para usar fotografías reales, añade `image: "assets/img/archivo.jpg"` a cada producto.
+  // Prendas de las fichas técnicas de Athloire. Los precios son provisionales.
+  const G = "#1d2e28", C = "#f7efca", B = "#e4d6b6", W = "#f4f4f0", N = "#1b2a4a";
   const PRODUCTS = [
-    { id: 1, name: "Leggings Sculpt", line: "studio", price: 98, tone: "sand", badge: "Nuevo", colors: ["#d9cbb4", "#1d1c1a", "#6f705a"] },
-    { id: 2, name: "Top Halter Arco", line: "studio", price: 68, tone: "stone", colors: ["#b8b0a3", "#f7f4ee"] },
-    { id: 3, name: "Chaqueta Cortavientos Vía", line: "run", price: 165, tone: "olive", badge: "Edición limitada", colors: ["#6f705a", "#1d1c1a"] },
-    { id: 4, name: "Short Técnico Ritmo", line: "run", price: 72, tone: "ink", colors: ["#1d1c1a", "#a8826a"] },
-    { id: 5, name: "Sudadera Cashmere Blend", line: "lounge", price: 189, tone: "clay", badge: "Más vendido", colors: ["#a8826a", "#efe9df"] },
-    { id: 6, name: "Pantalón Recto Pausa", line: "lounge", price: 128, tone: "cream", colors: ["#efe9df", "#b8b0a3", "#1d1c1a"] },
-    { id: 7, name: "Body Línea Pura", line: "studio", price: 84, tone: "ink", colors: ["#1d1c1a", "#d9cbb4"] },
-    { id: 8, name: "Camiseta Ligera Aire", line: "run", price: 58, tone: "sand", colors: ["#d9cbb4", "#f7f4ee", "#6f705a"] },
+    { id: 1, name: "Polo Rayas Ciprés", line: "hombre", detail: "Manga larga · 100 % algodón Pima", price: 69, image: "polo-rayas-cipres", badge: "Nuevo", colors: [G, B] },
+    { id: 2, name: "Sudadera Henley Athloire", line: "hombre", detail: "Logotipo bordado en arco", price: 79, image: "henley-athloire", colors: [C, G] },
+    { id: 3, name: "Short Deportivo Ciprés", line: "hombre", detail: "Ribetes beige · Running y entreno", price: 45, image: "short-cipres", colors: [G, B] },
+    { id: 4, name: "Short Club Crema", line: "hombre", detail: "Algodón Pima · Cordón con remates dorados", price: 49, image: "short-club-crema", colors: [C, G] },
+    { id: 5, name: "Musculosa Arena", line: "hombre", detail: "Algodón, poliéster y viscosa", price: 35, image: "musculosa-arena", colors: [B] },
+    { id: 6, name: "Pantalón Loire", line: "mujer", detail: "85 % algodón · 15 % elastano", price: 65, image: "pantalon-loire", badge: "Nuevo", colors: [C] },
+    { id: 7, name: "Falda-short Club", line: "mujer", detail: "Con short interior · Ribetes ciprés", price: 55, image: "falda-short-club", colors: [C, G] },
+    { id: 8, name: "Polo Ciprés", line: "mujer", detail: "100 % algodón Pima · Cuello de canalé", price: 55, image: "polo-cipres-mujer", colors: [G, C] },
+    { id: 9, name: "Short Ribeteado Blanco", line: "mujer", detail: "90 % nylon reciclado · Secado rápido", price: 45, image: "short-blanco", colors: [W, G] },
   ];
 
-  const LINE_NAMES = { studio: "Studio", run: "Run Club", lounge: "Lounge" };
+  const LINE_NAMES = { hombre: "Hombre", mujer: "Mujer" };
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -28,10 +31,8 @@
   // ---------- Render de productos ----------
   const grid = $("#products");
 
-  function media(p) {
-    const style = p.image ? ` style="background-image:url('${p.image}')"` : "";
-    return `<div class="tone tone--${p.tone}"${style}></div>`;
-  }
+  const img = (p, lazy = true) =>
+    `<img src="assets/img/${p.image}.jpg" alt="${p.name}" width="900" height="1125"${lazy ? ' loading="lazy"' : ""}>`;
 
   function renderProducts(filter = "all") {
     const list = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.line === filter);
@@ -41,13 +42,13 @@
       <article class="product" style="animation-delay:${i * 60}ms">
         <div class="product__media">
           ${p.badge ? `<span class="product__badge">${p.badge}</span>` : ""}
-          ${media(p)}
+          ${img(p)}
           <button class="product__add" data-add="${p.id}">Añadir a la bolsa</button>
         </div>
         <div class="product__info">
           <div>
             <h3 class="product__name">${p.name}</h3>
-            <p class="product__line">${LINE_NAMES[p.line]}</p>
+            <p class="product__meta">${LINE_NAMES[p.line]} · ${p.detail}</p>
             <div class="product__swatches" aria-label="Colores disponibles">
               ${p.colors.map((c) => `<span class="swatch" style="background:${c}"></span>`).join("")}
             </div>
@@ -77,6 +78,7 @@
   const STORAGE_KEY = "athloire-cart";
   let cart = [];
   try { cart = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (_) { cart = []; }
+  cart = Array.isArray(cart) ? cart.filter((i) => PRODUCTS.some((p) => p.id === i.id)) : [];
 
   const cartEl = $("#cart");
   const overlay = $("#overlay");
@@ -102,7 +104,7 @@
         const p = PRODUCTS.find((x) => x.id === item.id);
         return `
         <li class="cart-item">
-          <div class="cart-item__thumb">${media(p)}</div>
+          <div class="cart-item__thumb">${img(p)}</div>
           <div>
             <p class="cart-item__name">${p.name}</p>
             <p class="cart-item__meta">${LINE_NAMES[p.line]} · ${fmt(p.price)}</p>
@@ -218,7 +220,7 @@
     const msg = $("#newsletter-msg");
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
     msg.textContent = ok
-      ? "Gracias. Te damos la bienvenida al círculo Athloire — revisa tu correo."
+      ? "Gracias por unirte al club Athloire."
       : "Por favor, introduce un correo electrónico válido.";
     if (ok) input.value = "";
   });

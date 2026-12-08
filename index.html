@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Athloire — Movimiento con elegancia</title>
-  <meta name="description" content="Athloire: prendas deportivas de lujo, diseñadas para moverse con elegancia. Colecciones atemporales, tejidos técnicos y confección consciente.">
+  <title>Athloire — Push your limits with elegance</title>
+  <meta name="description" content="Athloire: ropa deportiva elegante de inspiración clásica. Algodón Pima, detalles bordados y una paleta verde ciprés y crema.">
+  <link rel="icon" type="image/png" href="assets/img/emblema-dark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 
   <!-- Barra de anuncio -->
   <div class="announcement">
-    Envío gratuito en pedidos superiores a 120 € · Devoluciones en 30 días
+    Primera colección Athloire · Algodón Pima y tejidos reciclados
   </div>
 
   <!-- Cabecera -->
@@ -25,12 +26,14 @@
       </button>
 
       <nav class="nav nav--left" aria-label="Principal">
-        <a href="#colecciones">Colecciones</a>
-        <a href="#tienda">Tienda</a>
-        <a href="#lookbook">Lookbook</a>
+        <a href="#tienda" data-filter-link="hombre">Hombre</a>
+        <a href="#tienda" data-filter-link="mujer">Mujer</a>
+        <a href="#detalles">Detalles</a>
       </nav>
 
-      <a href="#inicio" class="logo" aria-label="Athloire, inicio">ATHLOIRE</a>
+      <a href="#inicio" class="logo" aria-label="Athloire, inicio">
+        <img src="assets/img/logo-dark.png" alt="Athloire" width="345" height="163">
+      </a>
 
       <div class="nav nav--right">
         <a href="#historia" class="hide-mobile">Nuestra historia</a>
@@ -42,9 +45,9 @@
     </div>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil">
-      <a href="#colecciones">Colecciones</a>
-      <a href="#tienda">Tienda</a>
-      <a href="#lookbook">Lookbook</a>
+      <a href="#tienda" data-filter-link="hombre">Hombre</a>
+      <a href="#tienda" data-filter-link="mujer">Mujer</a>
+      <a href="#detalles">Detalles</a>
       <a href="#historia">Nuestra historia</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -54,73 +57,61 @@
 
     <!-- Hero -->
     <section class="hero" id="inicio">
-      <div class="hero__media tone tone--sand" role="img" aria-label="Modelo con conjunto Athloire en tonos arena">
-        <span class="tone__mark">A</span>
-      </div>
       <div class="hero__content">
-        <p class="eyebrow reveal">Colección Otoño · Invierno 2026</p>
-        <h1 class="hero__title reveal">El movimiento,<br><em>con elegancia.</em></h1>
+        <img class="hero__emblem reveal" src="assets/img/emblema-light.png" alt="" width="288" height="224">
+        <p class="eyebrow eyebrow--light reveal">Push your limits with elegance</p>
+        <h1 class="hero__title reveal">Supera tus límites,<br><em>con elegancia.</em></h1>
         <p class="hero__text reveal">
-          Prendas deportivas concebidas con el rigor de la sastrería.
-          Tejidos técnicos, siluetas limpias y una paleta pensada para durar más allá de la temporada.
+          Ropa deportiva de líneas clásicas, inspirada en los años 70 y 80:
+          algodón Pima, detalles bordados y una paleta verde ciprés y crema
+          para moverte con estilo, dentro y fuera de la pista.
         </p>
         <div class="hero__actions reveal">
-          <a href="#tienda" class="btn btn--dark">Descubrir la colección</a>
-          <a href="#historia" class="link-arrow">Nuestra filosofía</a>
+          <a href="#tienda" class="btn btn--cream">Ver la colección</a>
+          <a href="#historia" class="link-arrow">Nuestra historia</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="arch">
+          <img src="assets/img/henley-athloire.jpg" alt="Sudadera Henley crema con el logotipo ATHLOIRE bordado en arco en la espalda" width="900" height="1125">
         </div>
       </div>
     </section>
 
     <!-- Valores -->
-    <section class="values container" aria-label="Valores de la marca">
-      <div class="value reveal">
-        <span class="value__num">01</span>
-        <h3>Tejidos técnicos</h3>
-        <p>Fibras transpirables, de secado rápido y tacto suave, seleccionadas en Italia y Portugal.</p>
-      </div>
-      <div class="value reveal">
-        <span class="value__num">02</span>
-        <h3>Diseño atemporal</h3>
-        <p>Siluetas depuradas que pasan del estudio a la ciudad sin perder la compostura.</p>
-      </div>
-      <div class="value reveal">
-        <span class="value__num">03</span>
-        <h3>Producción consciente</h3>
-        <p>Series limitadas, talleres certificados y embalajes 100 % reciclables.</p>
+    <section class="values" aria-label="Valores de la marca">
+      <div class="container values__grid">
+        <div class="value reveal"><h3>Comodidad</h3><p>Tejidos transpirables y cortes que acompañan el movimiento.</p></div>
+        <div class="value reveal"><h3>Elegancia</h3><p>Diseños minimalistas con detalles que marcan la diferencia.</p></div>
+        <div class="value reveal"><h3>Precio justo</h3><p>Calidad premium sin precios inalcanzables.</p></div>
+        <div class="value reveal"><h3>Sofisticación</h3><p>Rayas finas, ribetes y bordados de aire vintage.</p></div>
+        <div class="value reveal"><h3>Sostenibilidad</h3><p>Fibras recicladas y embalajes biodegradables.</p></div>
       </div>
     </section>
 
     <!-- Colecciones -->
     <section class="section" id="colecciones">
       <div class="container">
-        <header class="section__head">
+        <header class="section__head section__head--center">
           <p class="eyebrow">Colecciones</p>
-          <h2 class="section__title">Tres líneas, un mismo lenguaje</h2>
+          <h2 class="section__title">Para él, para ella</h2>
         </header>
 
         <div class="collections">
-          <a href="#tienda" class="collection reveal" data-filter-link="studio">
-            <div class="collection__media tone tone--stone"><span class="tone__mark">S</span></div>
+          <a href="#tienda" class="collection reveal" data-filter-link="hombre">
+            <div class="collection__media"><img src="assets/img/polo-rayas-cipres.jpg" alt="Polo de manga larga verde ciprés con rayas finas beige" loading="lazy" width="900" height="1125"></div>
             <div class="collection__info">
-              <h3>Studio</h3>
-              <p>Yoga, pilates y barre</p>
-              <span class="link-arrow">Ver línea</span>
+              <h3>Hombre</h3>
+              <p>Polos, shorts y sudaderas</p>
+              <span class="link-arrow">Ver hombre</span>
             </div>
           </a>
-          <a href="#tienda" class="collection collection--tall reveal" data-filter-link="run">
-            <div class="collection__media tone tone--olive"><span class="tone__mark">R</span></div>
+          <a href="#tienda" class="collection reveal" data-filter-link="mujer">
+            <div class="collection__media"><img src="assets/img/falda-short-club.jpg" alt="Falda-short crema con ribetes verde ciprés" loading="lazy" width="900" height="1125"></div>
             <div class="collection__info">
-              <h3>Run Club</h3>
-              <p>Running urbano y entrenamiento</p>
-              <span class="link-arrow">Ver línea</span>
-            </div>
-          </a>
-          <a href="#tienda" class="collection reveal" data-filter-link="lounge">
-            <div class="collection__media tone tone--ink"><span class="tone__mark">L</span></div>
-            <div class="collection__info">
-              <h3>Lounge</h3>
-              <p>Descanso, viaje y ciudad</p>
-              <span class="link-arrow">Ver línea</span>
+              <h3>Mujer</h3>
+              <p>Faldas, pantalones y polos</p>
+              <span class="link-arrow">Ver mujer</span>
             </div>
           </a>
         </div>
@@ -128,95 +119,109 @@
     </section>
 
     <!-- Tienda -->
-    <section class="section section--muted" id="tienda">
+    <section class="section section--paper" id="tienda">
       <div class="container">
         <header class="section__head section__head--row">
           <div>
             <p class="eyebrow">Tienda</p>
-            <h2 class="section__title">Piezas esenciales</h2>
+            <h2 class="section__title">La primera colección</h2>
           </div>
-          <div class="filters" role="tablist" aria-label="Filtrar por línea">
+          <div class="filters" role="tablist" aria-label="Filtrar colección">
             <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Todo</button>
-            <button class="filter" data-filter="studio" role="tab" aria-selected="false">Studio</button>
-            <button class="filter" data-filter="run" role="tab" aria-selected="false">Run Club</button>
-            <button class="filter" data-filter="lounge" role="tab" aria-selected="false">Lounge</button>
+            <button class="filter" data-filter="hombre" role="tab" aria-selected="false">Hombre</button>
+            <button class="filter" data-filter="mujer" role="tab" aria-selected="false">Mujer</button>
           </div>
         </header>
 
-        <div class="products" id="products">
-          <!-- Generado por JS -->
-        </div>
+        <div class="products" id="products"></div>
       </div>
     </section>
 
     <!-- Historia -->
     <section class="story" id="historia">
-      <div class="story__media tone tone--clay" role="img" aria-label="Taller de confección Athloire">
-        <span class="tone__mark">1926</span>
+      <div class="story__media">
+        <img src="assets/img/emblema-light.png" alt="Emblema de Athloire: un ciprés rodeado de laureles" width="288" height="224">
+        <div class="palette">
+          <span class="palette__chip palette__chip--green">Gunmetal<br>#1D2E28</span>
+          <span class="palette__chip palette__chip--cream">Lemon chiffon<br>#F7EFCA</span>
+        </div>
       </div>
       <div class="story__content">
         <p class="eyebrow">Nuestra historia</p>
-        <h2 class="section__title">Donde el deporte<br>encuentra la sastrería</h2>
+        <h2 class="section__title">Ath de <em>athletic</em>,<br>Loire del río</h2>
         <p>
-          Athloire nace de una idea sencilla: que la ropa con la que te mueves merece el mismo cuidado
-          que la que llevas en tus mejores ocasiones. Unimos la herencia del taller artesanal con la
-          precisión de los tejidos técnicos más avanzados.
+          Athloire une dos mundos. <strong>Ath</strong> viene de <em>athletic</em>, el deporte que nos mueve;
+          <strong>Loire</strong> es el río de Francia que tanto nos representa. Nuestro emblema, un ciprés
+          rodeado de laureles, habla de constancia, elegancia y logro.
         </p>
         <p>
-          Cada pieza se patrona, se prueba en movimiento y se ajusta a mano antes de llegar a ti.
-          Sin logotipos estridentes, sin tendencias pasajeras: solo prendas que se sienten tan bien
-          como se ven.
+          Diseñamos para quienes quieren vestir bien para entrenar sin gastar de más: prendas de
+          inspiración setentera y ochentera, con rayas finas, ribetes y bordados, combinadas con la
+          comodidad que exige el día a día.
         </p>
-        <blockquote class="story__quote">
-          “La elegancia no es quedarse quieto. Es saber moverse.”
-        </blockquote>
+        <blockquote class="story__quote">“Calidad antes que cantidad.”</blockquote>
       </div>
     </section>
 
-    <!-- Lookbook -->
-    <section class="section" id="lookbook">
+    <!-- Detalles -->
+    <section class="section" id="detalles">
       <div class="container">
         <header class="section__head section__head--center">
-          <p class="eyebrow">Lookbook</p>
-          <h2 class="section__title">Del estudio a la ciudad</h2>
+          <p class="eyebrow">Los detalles</p>
+          <h2 class="section__title">Lo que no se ve a simple vista</h2>
         </header>
-        <div class="lookbook">
-          <figure class="look look--a reveal"><div class="tone tone--sand"></div><figcaption>Mañana · Studio</figcaption></figure>
-          <figure class="look look--b reveal"><div class="tone tone--ink"></div><figcaption>Noche · Lounge</figcaption></figure>
-          <figure class="look look--c reveal"><div class="tone tone--olive"></div><figcaption>Ruta · Run Club</figcaption></figure>
-          <figure class="look look--d reveal"><div class="tone tone--stone"></div><figcaption>Viaje · Lounge</figcaption></figure>
+        <div class="details">
+          <figure class="detail detail--wide reveal">
+            <img src="assets/img/etiqueta-athloire.jpg" alt="Etiqueta de satén crema con ATHLOIRE bordado en cobre" loading="lazy" width="1400" height="791">
+            <figcaption><strong>Etiqueta de satén</strong>Bordada en tono cobre, en cada prenda.</figcaption>
+          </figure>
+          <figure class="detail reveal">
+            <img src="assets/img/bordado-ath.jpg" alt="Monograma Ath bordado en verde oliva" loading="lazy" width="1400" height="791">
+            <figcaption><strong>Monograma «Ath»</strong>Bordado tono sobre tono.</figcaption>
+          </figure>
+          <figure class="detail reveal">
+            <img src="assets/img/polo-cipres-detalle.jpg" alt="Cuello de polo verde ciprés con canalé crema y ATHLOIRE bordado" loading="lazy" width="900" height="480">
+            <figcaption><strong>Cuello de canalé</strong>Ribetes en contraste y logotipo en fuente Lora.</figcaption>
+          </figure>
+          <div class="detail detail--text reveal">
+            <h3>Pequeños gestos</h3>
+            <ul>
+              <li>Botones personalizados grabados con «Athloire».</li>
+              <li>Cordones con remates dorados y detalle «ath».</li>
+              <li>Emblema del ciprés bordado en satén.</li>
+              <li>Embalaje reciclado con detalles dorados.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Testimonios -->
-    <section class="section section--muted">
-      <div class="container testimonials">
-        <figure class="testimonial reveal">
-          <blockquote>“El tejido es increíble. Paso de clase de pilates a una reunión sin cambiarme.”</blockquote>
-          <figcaption>Lucía M. · Madrid</figcaption>
-        </figure>
-        <figure class="testimonial reveal">
-          <blockquote>“Por fin ropa deportiva que no parece ropa deportiva. Calidad que se nota.”</blockquote>
-          <figcaption>Andrés R. · Barcelona</figcaption>
-        </figure>
-        <figure class="testimonial reveal">
-          <blockquote>“Atención impecable y un patronaje que sienta como hecho a medida.”</blockquote>
-          <figcaption>Valentina G. · Buenos Aires</figcaption>
-        </figure>
+    <!-- Materiales -->
+    <section class="section section--paper" id="materiales">
+      <div class="container">
+        <header class="section__head section__head--center">
+          <p class="eyebrow">Materiales</p>
+          <h2 class="section__title">El tejido es la clave</h2>
+        </header>
+        <div class="materials">
+          <div class="material reveal"><h3>Algodón Pima</h3><p>Suave, resistente y de fibra larga. La base de nuestros polos y shorts.</p></div>
+          <div class="material reveal"><h3>Algodón y elastano</h3><p>Para pantalones y tops que se mueven contigo sin perder la forma.</p></div>
+          <div class="material reveal"><h3>Nylon reciclado</h3><p>Ligero, transpirable y de secado rápido para entrenar.</p></div>
+          <div class="material reveal"><h3>Mezcla de merino</h3><p>Lana merino con poliéster para los días más frescos.</p></div>
+        </div>
       </div>
     </section>
 
     <!-- Newsletter -->
     <section class="newsletter" id="contacto">
       <div class="container newsletter__inner">
-        <p class="eyebrow eyebrow--light">El círculo Athloire</p>
-        <h2 class="section__title section__title--light">Acceso anticipado a cada colección</h2>
-        <p class="newsletter__text">Suscríbete y recibe un 10 % en tu primer pedido, invitaciones privadas y novedades antes que nadie.</p>
+        <img class="newsletter__emblem" src="assets/img/emblema-light.png" alt="" width="288" height="224" loading="lazy">
+        <h2 class="section__title section__title--light">Únete al club Athloire</h2>
+        <p class="newsletter__text">Sé el primero en conocer los lanzamientos, las nuevas prendas y las novedades de la marca.</p>
         <form class="newsletter__form" id="newsletter-form" novalidate>
           <label for="email" class="sr-only">Correo electrónico</label>
           <input type="email" id="email" name="email" placeholder="Tu correo electrónico" required>
-          <button type="submit" class="btn btn--light">Suscribirme</button>
+          <button type="submit" class="btn btn--cream">Suscribirme</button>
         </form>
         <p class="newsletter__msg" id="newsletter-msg" role="status" aria-live="polite"></p>
       </div>
@@ -228,26 +233,25 @@
   <footer class="footer">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <a href="#inicio" class="logo logo--footer">ATHLOIRE</a>
-        <p>Ropa deportiva de lujo,<br>diseñada para moverse con elegancia.</p>
+        <img src="assets/img/logo-dark.png" alt="Athloire" width="345" height="163" class="footer__logo" loading="lazy">
+        <p>Push your limits with elegance.</p>
       </div>
       <div>
         <h4>Tienda</h4>
-        <a href="#tienda">Novedades</a>
-        <a href="#colecciones">Colecciones</a>
-        <a href="#lookbook">Lookbook</a>
+        <a href="#tienda" data-filter-link="hombre">Hombre</a>
+        <a href="#tienda" data-filter-link="mujer">Mujer</a>
+        <a href="#detalles">Detalles</a>
       </div>
       <div>
-        <h4>Ayuda</h4>
-        <a href="#contacto">Envíos y devoluciones</a>
-        <a href="#contacto">Guía de tallas</a>
-        <a href="#contacto">Cuidado de prendas</a>
+        <h4>Marca</h4>
+        <a href="#historia">Nuestra historia</a>
+        <a href="#materiales">Materiales</a>
+        <a href="#contacto">Newsletter</a>
       </div>
       <div>
         <h4>Contacto</h4>
         <a href="mailto:hola@athloire.com">hola@athloire.com</a>
-        <a href="#" aria-label="Instagram">Instagram</a>
-        <a href="#" aria-label="Pinterest">Pinterest</a>
+        <a href="#">Instagram</a>
       </div>
     </div>
     <div class="container footer__bottom">
