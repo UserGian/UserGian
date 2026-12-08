@@ -7,19 +7,21 @@
   "use strict";
 
   // ---------- Catálogo ----------
-  // Para usar fotografías reales, añade `image: "assets/img/archivo.jpg"` a cada producto.
   // Prendas de las fichas técnicas de Athloire. Los precios son provisionales.
-  const G = "#1d2e28", C = "#f7efca", B = "#e4d6b6", W = "#f4f4f0", N = "#1b2a4a";
+  const G = "#1d2e28", C = "#f7efca";
   const PRODUCTS = [
-    { id: 1, name: "Polo Rayas Ciprés", line: "hombre", detail: "Manga larga · 100 % algodón Pima", price: 69, image: "polo-rayas-cipres", badge: "Nuevo", colors: [G, B] },
-    { id: 2, name: "Sudadera Henley Athloire", line: "hombre", detail: "Logotipo bordado en arco", price: 79, image: "henley-athloire", colors: [C, G] },
-    { id: 3, name: "Short Deportivo Ciprés", line: "hombre", detail: "Ribetes beige · Running y entreno", price: 45, image: "short-cipres", colors: [G, B] },
-    { id: 4, name: "Short Club Crema", line: "hombre", detail: "Algodón Pima · Cordón con remates dorados", price: 49, image: "short-club-crema", colors: [C, G] },
-    { id: 5, name: "Musculosa Arena", line: "hombre", detail: "Algodón, poliéster y viscosa", price: 35, image: "musculosa-arena", colors: [B] },
-    { id: 6, name: "Pantalón Loire", line: "mujer", detail: "85 % algodón · 15 % elastano", price: 65, image: "pantalon-loire", badge: "Nuevo", colors: [C] },
-    { id: 7, name: "Falda-short Club", line: "mujer", detail: "Con short interior · Ribetes ciprés", price: 55, image: "falda-short-club", colors: [C, G] },
-    { id: 8, name: "Polo Ciprés", line: "mujer", detail: "100 % algodón Pima · Cuello de canalé", price: 55, image: "polo-cipres-mujer", colors: [G, C] },
-    { id: 9, name: "Short Ribeteado Blanco", line: "mujer", detail: "90 % nylon reciclado · Secado rápido", price: 45, image: "short-blanco", colors: [W, G] },
+    { id: 1, name: "Polo Rayas Ciprés", line: "hombre", detail: "Manga larga · ATHLOIRE bordado", price: 69, image: "p-polo-rayas", badge: "Nuevo", colors: [G, C] },
+    { id: 2, name: "Short Club Crema", line: "hombre", detail: "Cordón trenzado con remates dorados", price: 49, image: "p-short-club", colors: [C, G] },
+    { id: 3, name: "Polo ATH", line: "hombre", detail: "Manga larga · Tapeta verde ciprés", price: 65, image: "p-polo-ath", colors: [C, G] },
+    { id: 4, name: "Polo Diplomático", line: "hombre", detail: "Rayas finas · ATH bordado en dorado", price: 69, image: "p-polo-diplomatico", colors: [C] },
+    { id: 5, name: "Sudadera Athloire", line: "hombre", detail: "Logotipo bordado en arco", price: 79, image: "p-henley", colors: [C, G] },
+    { id: 6, name: "Polo de Punto Athloire", line: "hombre", detail: "Cuello verde con ribete crema", price: 85, image: "p-polo-punto", colors: [C, G] },
+    { id: 7, name: "Pantalón Loire", line: "mujer", detail: "85 % algodón · 15 % elastano", price: 65, image: "p-pantalon-loire", badge: "Nuevo", colors: [C] },
+    { id: 8, name: "Falda Club", line: "mujer", detail: "Cintura a rayas · Ribetes ciprés", price: 55, image: "p-falda-club", colors: [C, G] },
+    { id: 9, name: "Skort Athloire", line: "mujer", detail: "Short interior · Bordado de hojas", price: 59, image: "p-skort-athloire", colors: [C, G] },
+    { id: 10, name: "Short ATH", line: "mujer", detail: "Cintura verde con ATH en dorado", price: 45, image: "p-short-ath", colors: [C, G] },
+    { id: 11, name: "Top Deportivo Club", line: "mujer", detail: "Ribetes y banda verde ciprés", price: 42, image: "p-top-deportivo", colors: [C, G] },
+    { id: 12, name: "Musculosa Athloire", line: "mujer", detail: "Tejido acanalado · Ribete ciprés", price: 39, image: "p-musculosa", colors: [C, G] },
   ];
 
   const LINE_NAMES = { hombre: "Hombre", mujer: "Mujer" };
@@ -32,7 +34,7 @@
   const grid = $("#products");
 
   const img = (p, lazy = true) =>
-    `<img src="assets/img/${p.image}.jpg" alt="${p.name}" width="900" height="1125"${lazy ? ' loading="lazy"' : ""}>`;
+    `<img src="assets/img/${p.image}.jpg" alt="${p.name}" width="800" height="1000"${lazy ? ' loading="lazy"' : ""}>`;
 
   function renderProducts(filter = "all") {
     const list = filter === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.line === filter);
