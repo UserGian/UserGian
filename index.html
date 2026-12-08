@@ -55,8 +55,16 @@
 
   <main>
 
-    <!-- Hero -->
-    <section class="hero" id="inicio">
+    <!-- Hero: puerta 3D hacia el río -->
+    <section class="hero hero--3d" id="inicio">
+      <div class="hero__stage">
+        <canvas id="river-door" tabindex="0" aria-label="Escena 3D interactiva: una puerta con la inscripción ATHLOIRE que se abre hacia el río Loira entre cipreses. Haz clic o pulsa Intro para abrirla y cruzarla."></canvas>
+        <div class="hero__fallback" aria-hidden="true">
+          <div class="arch arch--logo"><img src="assets/img/logo2-dark.png" alt="" width="412" height="112"></div>
+        </div>
+        <button class="door-btn" id="door-btn" type="button">Abrir la puerta</button>
+        <p class="hero__hint">Mueve el cursor para mirar · Haz clic en la puerta</p>
+      </div>
       <div class="hero__content">
         <p class="eyebrow eyebrow--light reveal">Push your limits with elegance</p>
         <h1 class="hero__title reveal">Supera tus límites,<br><em>con elegancia.</em></h1>
@@ -68,11 +76,6 @@
         <div class="hero__actions reveal">
           <a href="#tienda" class="btn btn--cream">Ver la colección</a>
           <a href="#historia" class="link-arrow">Nuestra historia</a>
-        </div>
-      </div>
-      <div class="hero__media">
-        <div class="arch arch--logo">
-          <img src="assets/img/logo2-dark.png" alt="Athloire — A luxury feeling" width="412" height="112">
         </div>
       </div>
     </section>
@@ -273,5 +276,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/main.js"></script>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/js/hero3d.js"></script>
 </body>
 </html>

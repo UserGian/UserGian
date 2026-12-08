@@ -174,45 +174,73 @@ p { margin: 0 0 1rem; }
 .mobile-nav a { font-family: var(--display); font-size: 1.6rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .mobile-nav.is-open { display: flex; }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero 3D: puerta hacia el río ---------- */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  position: relative;
   background: var(--green);
   color: var(--cream);
   min-height: calc(100vh - 118px);
+  min-height: calc(100svh - 118px);
+  overflow: hidden;
 }
+.hero__stage { position: absolute; inset: 0; }
+#river-door { display: block; width: 100%; height: 100%; cursor: pointer; outline: none; touch-action: pan-y; }
+#river-door:focus-visible { box-shadow: inset 0 0 0 2px var(--cream); }
+
 .hero__content {
+  position: relative; z-index: 2;
   display: flex; flex-direction: column; justify-content: center;
-  padding: clamp(3rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 6rem);
+  width: min(46%, 640px);
+  min-height: inherit;
+  padding: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem);
+  background: linear-gradient(90deg, rgba(29, 46, 40, 0.94) 0%, rgba(29, 46, 40, 0.86) 70%, rgba(29, 46, 40, 0) 100%);
+  pointer-events: none;
 }
-.hero__logo { width: 170px; height: auto; margin-bottom: 2rem; }
+.hero__content a, .hero__content button { pointer-events: auto; }
 .hero__title {
   font-family: var(--display);
-  font-size: clamp(2.7rem, 5.6vw, 5rem);
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
   line-height: 1.02;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.5rem;
   text-wrap: balance;
 }
 .hero__title em { font-style: italic; color: #e9dcae; }
-.hero__text { max-width: 31rem; color: rgba(247, 239, 202, 0.8); margin-bottom: 2.4rem; font-size: 1.05rem; }
+.hero__text { max-width: 30rem; color: rgba(247, 239, 202, 0.82); margin-bottom: 2.2rem; font-size: 1.05rem; }
 .hero__actions { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
 
-.hero__media {
-  display: flex; align-items: flex-end; justify-content: center;
-  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 4rem) 0;
+.door-btn {
+  position: absolute; z-index: 3;
+  left: 66%; bottom: 2.2rem; transform: translateX(-50%);
+  min-height: 48px; padding: 0.8rem 1.8rem;
+  background: var(--cream); color: var(--green);
+  font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+  border: 1px solid var(--cream);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: background 0.3s, color 0.3s;
 }
+.door-btn:hover { background: var(--green); color: var(--cream); }
+.hero__hint {
+  position: absolute; z-index: 3; right: 1.5rem; top: 1.2rem; margin: 0;
+  font-size: 0.8rem; font-style: italic; color: rgba(247, 239, 202, 0.75);
+  transition: opacity 0.6s;
+}
+.hero.is-through .hero__content { opacity: 0.0; transform: translateX(-30px); }
+.hero__content { transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.hero.is-through .hero__hint { opacity: 0; }
+
+/* Sin WebGL: el arco con el logotipo */
+.hero__fallback { display: none; position: absolute; inset: 0; align-items: flex-end; justify-content: flex-end; padding: 3rem 8vw 0 0; }
+.hero.no-webgl .hero__fallback { display: flex; }
+.hero.no-webgl #river-door, .hero.no-webgl .door-btn, .hero.no-webgl .hero__hint { display: none; }
 .arch {
-  width: min(100%, 500px);
+  width: min(100%, 460px);
   aspect-ratio: 4 / 5;
   border-radius: 999px 999px 0 0;
   overflow: hidden;
-  background: #e9e9e7;
   box-shadow: 0 0 0 10px var(--green), 0 0 0 11px rgba(247, 239, 202, 0.35);
 }
-.arch img { width: 100%; height: 100%; object-fit: cover; }
 .arch--logo { background: var(--cream); display: grid; place-items: center; }
-.arch--logo img { width: 72%; height: auto; object-fit: contain; }
+.arch--logo img { width: 72%; height: auto; }
 
 /* ---------- Valores ---------- */
 .values { background: var(--cream); padding: clamp(2.5rem, 5vw, 4rem) 0; }
@@ -431,11 +459,14 @@ p { margin: 0 0 1rem; }
   .header__inner { height: 66px; }
   .logo img { height: 36px; }
 
-  .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hero__media { order: -1; padding-top: 2rem; }
-  .arch { width: min(78%, 380px); }
-  .hero__content { padding-top: 2.5rem; padding-bottom: 3.5rem; }
-  .hero__logo { display: none; }
+  .hero { min-height: 0; display: flex; flex-direction: column; }
+  .hero__stage { position: relative; height: 64vh; height: 64svh; min-height: 380px; }
+  .hero__content { width: 100%; background: var(--green); padding-top: 2.5rem; padding-bottom: 3.5rem; }
+  .hero.is-through .hero__content { opacity: 1; transform: none; }
+  .door-btn { left: 50%; bottom: 1.2rem; }
+  .hero__hint { display: none; }
+  .hero__fallback { padding: 2rem 0 0; justify-content: center; }
+  .arch { width: min(78%, 360px); }
 
   .story { grid-template-columns: 1fr; }
   .story__media { min-height: 0; aspect-ratio: 16 / 10; }
